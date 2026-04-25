@@ -1,4 +1,6 @@
 services:
+  # Dev database — drift demo's source of truth. App's Liquibase migrations
+  # land here. No initdb mounts — `liquibase update` does the work.
   postgres:
     image: postgres:15-alpine
     container_name: payments-demo-pg
@@ -8,6 +10,29 @@ services:
       POSTGRES_PASSWORD: changeme
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payments_app -d payments"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  # "Production" database — same baseline + manually-introduced drift.
+  # Demo 2 (drift detection) compares dev ↔ pg-drift via `liquibase diff`
+  # using --referenceUrl=jdbc:postgresql://localhost:5433/payments.
+  # initdb runs ./drift-seed/*.sql alphabetically:
+  #   00-baseline.sql       — replicates app's baseline schema
+  #   01-introduce-drift.sql — out-of-band mutations Liquibase doesn't know about
+  pg-drift:
+    image: postgres:15-alpine
+    container_name: payments-demo-pg-drift
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: payments_app
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./drift-seed:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U payments_app -d payments"]
       interval: 2s
