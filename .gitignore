@@ -1,0 +1,15 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Liquibase generated outputs
+liquibase.properties
+liquibase-audit.json
+liquibase-deploy.json
+reports/
+
+# Autopilot runtime memory (per-session, not committed)
+.liquibase-autopilot/

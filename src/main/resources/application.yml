@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments
+    username: payments_app
+    password: ${DB_PASSWORD:changeme}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Liquibase owns the schema
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
