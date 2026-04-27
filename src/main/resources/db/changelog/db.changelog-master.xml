@@ -3,6 +3,6 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
-    <include file="db/changelog/001-users.sql" relativeToChangelogFile="false"/>
-    <include file="db/changelog/002-accounts.sql" relativeToChangelogFile="false"/>
+    <include file="001-users.sql" relativeToChangelogFile="true"/>
+    <include file="002-accounts.sql" relativeToChangelogFile="true"/>
 </databaseChangeLog>
